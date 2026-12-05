@@ -1,0 +1,16 @@
+[
+  {
+    "id": "welcome",
+    "active": true,
+    "type": "info",
+    "title": "Welcome to OX Box!",
+    "text": "Where you can watch Live TV, Movies, and Series all in one place. Hope you enjoy!"
+  },
+  {
+    "id": "maintenance-example",
+    "active": false,
+    "type": "warning",
+    "title": "Scheduled maintenance",
+    "text": "OX box will be down Sunday 2–4 AM ET. Live TV may be unavailable."
+  }
+]
