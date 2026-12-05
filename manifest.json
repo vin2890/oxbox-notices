@@ -1,0 +1,527 @@
+{
+  "$schema": "./manifest.schema.json",
+  "schemaVersion": 1,
+  "defaults": {
+    "timeoutMs": 8000,
+    "maxDetails": 12,
+    "language": "en",
+    "allowedHosts": [
+      "1fichier.com",
+      "clicknupload.to",
+      "doodstream.com",
+      "drop.download",
+      "filefactory.com",
+      "gofile.io",
+      "mediafire.com",
+      "mega.nz",
+      "mixdrop.co",
+      "pixeldrain.com",
+      "rapidgator.net",
+      "streamtape.com",
+      "turbobit.net",
+      "uploaded.net",
+      "uploadgig.com",
+      "upstream.to",
+      "vidembed.io",
+      "vidembed.me",
+      "voe.sx"
+    ]
+  },
+  "providers": [
+    {
+      "id": "oxbox.2ddl",
+      "strategy": "release-pages",
+      "endpoint": "https://onceddl.net",
+      "routes": {
+        "search": "/?q={queryPlus}"
+      },
+      "selector": {
+        "tag": "h2",
+        "className": "title"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.300mbfilms",
+      "strategy": "release-pages",
+      "endpoint": "https://300mbfilms.co",
+      "routes": {
+        "search": "/?s={queryPlus}"
+      },
+      "selector": {
+        "tag": "h2",
+        "className": "title"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.allmoviesforyou",
+      "strategy": "movie-embed",
+      "endpoint": "https://allmoviesforyou.co",
+      "routes": {
+        "search": "/?s={queryPlus}"
+      },
+      "kinds": [
+        "movie"
+      ],
+      "selector": {
+        "tag": "article",
+        "className": "TPost B"
+      }
+    },
+    {
+      "id": "oxbox.anymovies",
+      "strategy": "release-pages",
+      "endpoint": "https://www.downloads-anymovies.com",
+      "routes": {
+        "search": "/search.php?zoom_query={queryPlus}"
+      },
+      "selector": {
+        "tag": "div",
+        "className": "result_title"
+      },
+      "packs": false,
+      "kinds": [
+        "movie"
+      ]
+    },
+    {
+      "id": "oxbox.bitlord",
+      "strategy": "provider-index",
+      "endpoint": "http://www.bitlordsearch.com",
+      "routes": {
+        "search": "/search?q={queryPlus}"
+      }
+    },
+    {
+      "id": "oxbox.bitsearch",
+      "strategy": "provider-cards",
+      "endpoint": "https://bitsearch.to",
+      "routes": {
+        "search": "/search?q={queryPlus}&sort=seeders&page={page}"
+      },
+      "pages": 2,
+      "marker": "p-6 hover:shadow-md"
+    },
+    {
+      "id": "oxbox.databasegdriveplayer",
+      "strategy": "server-list",
+      "endpoint": "https://databasegdriveplayer.co",
+      "routes": {
+        "search": "/player.php?imdb={imdb}",
+        "episode": "/player.php?imdb={imdb}&type=series&season={season}&episode={episode}"
+      },
+      "requiresImdb": true,
+      "packs": false,
+      "selector": {
+        "tag": "ul",
+        "className": "list-server-items"
+      },
+      "rewrites": {
+        "vidcloud.icu": "vidembed.io",
+        "vidcloud9.com": "vidembed.io",
+        "vidembed.cc": "vidembed.io",
+        "vidnext.net": "vidembed.me"
+      }
+    },
+    {
+      "id": "oxbox.dbgo",
+      "strategy": "encoded-player",
+      "endpoint": "https://dbgo.fun",
+      "routes": {
+        "search": "/video.php?id={imdb}"
+      },
+      "requiresImdb": true,
+      "packs": false,
+      "referer": "https://cdn.dbgo.fun/",
+      "marker": "#2",
+      "discardTokens": [
+        "//eS95L3kv",
+        "//ei96L3ov",
+        "//eC94L3gv"
+      ]
+    },
+    {
+      "id": "oxbox.easynews",
+      "strategy": "easynews",
+      "endpoint": "https://members.easynews.com",
+      "routes": {
+        "search": "/2.0/search/solr-search/advanced"
+      },
+      "credentialed": true,
+      "array": "data",
+      "fields": {
+        "hash": "0",
+        "name": "10",
+        "extension": "11",
+        "size": "rawSize"
+      },
+      "params": {
+        "st": "adv",
+        "sb": "1",
+        "fex": "mkv, mp4, avi, mpg, wemb",
+        "fty[]": "VIDEO",
+        "spamf": "1",
+        "u": "1",
+        "gx": "1",
+        "pno": "1",
+        "sS": "3",
+        "s1": "relevance",
+        "s1d": "-",
+        "s2": "dsize",
+        "s2d": "-",
+        "s3": "dtime",
+        "s3d": "-",
+        "pby": "100",
+        "safeO": "1"
+      }
+    },
+    {
+      "id": "oxbox.eztv",
+      "strategy": "provider-index",
+      "endpoint": "https://eztv.ag",
+      "routes": {
+        "search": "/search/{queryHyphen}"
+      },
+      "kinds": [
+        "episode"
+      ]
+    },
+    {
+      "id": "oxbox.isohunt2",
+      "strategy": "provider-index",
+      "endpoint": "https://isohunt.nz",
+      "routes": {
+        "search": "/torrent/?ihq={queryPlus}&fiht=2&age=0&Torrent_sort=seeders"
+      },
+      "detail": "isohunt"
+    },
+    {
+      "id": "oxbox.kickass2",
+      "strategy": "provider-index",
+      "endpoint": "https://kick4ss.com",
+      "routes": {
+        "search": "/usearch/{queryPlus}"
+      },
+      "detail": "kickass"
+    },
+    {
+      "id": "oxbox.knaben",
+      "strategy": "provider-json",
+      "endpoint": "https://api.knaben.org",
+      "routes": {
+        "search": "/v1"
+      },
+      "method": "POST",
+      "array": "hits",
+      "categories": {
+        "movie": 3000000,
+        "episode": 2000000
+      },
+      "fields": {
+        "name": "title",
+        "hash": "hash",
+        "url": "magnetUrl",
+        "seeders": "seeders",
+        "size": "bytes"
+      },
+      "params": {
+        "order_by": "seeders"
+      }
+    },
+    {
+      "id": "oxbox.lime-index",
+      "strategy": "provider-index",
+      "endpoint": "https://www.limetorrents.info",
+      "routes": {
+        "search": "/search/{limeCategory}/{query}/"
+      },
+      "detail": "lime"
+    },
+    {
+      "id": "oxbox.magnetdl",
+      "strategy": "provider-index",
+      "endpoint": "https://www.magnetdl.hair",
+      "routes": {
+        "search": "/{initial}/{slug}"
+      }
+    },
+    {
+      "id": "oxbox.maxrls",
+      "strategy": "release-pages",
+      "endpoint": "http://max-rls.com",
+      "routes": {
+        "search": "/?s={queryPlus}&submit=Find"
+      },
+      "selector": {
+        "tag": "h2",
+        "className": "postTitle"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.myvideolinks",
+      "strategy": "release-pages",
+      "endpoint": "https://myvideolinks.org",
+      "routes": {
+        "search": "/?s={queryPlus}"
+      },
+      "selector": {
+        "tag": "article"
+      },
+      "packs": false,
+      "searchImdbFirst": true
+    },
+    {
+      "id": "oxbox.nuvio",
+      "strategy": "http-stream",
+      "endpoint": "https://nuviostreams.hayd.uk",
+      "routes": {
+        "search": "/stream/{streamType}/{mediaId}.json"
+      },
+      "requiresImdb": true,
+      "packs": false,
+      "array": "streams",
+      "fields": {
+        "name": "name",
+        "title": "title",
+        "description": "description",
+        "url": "url",
+        "size": "behaviorHints.videoSize"
+      },
+      "rewrites": {
+        "pixeldrain.dev/u/": "pixeldrain.dev/api/file/"
+      },
+      "blockedHosts": [
+        "video-downloads.googleusercontent.com"
+      ]
+    },
+    {
+      "id": "oxbox.onlineseries",
+      "strategy": "release-pages",
+      "endpoint": "https://onlineseries.ucoz.com",
+      "routes": {
+        "search": "/search/?q={slug}"
+      },
+      "selector": {
+        "tag": "div",
+        "className": "eTitle"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.ororo",
+      "strategy": "catalog",
+      "endpoint": "https://ororo.tv",
+      "routes": {
+        "search": "/api/v2/{catalog}",
+        "detail": "/api/v2/{catalog}/{itemId}",
+        "episode": "/api/v2/episodes/{itemId}"
+      },
+      "credentialed": true,
+      "packs": false,
+      "fields": {
+        "url": "url",
+        "episodes": "episodes",
+        "title": "title",
+        "imdb": "imdb_id",
+        "id": "id"
+      }
+    },
+    {
+      "id": "oxbox.piratebay",
+      "strategy": "provider-json",
+      "endpoint": "https://apibay.org",
+      "routes": {
+        "search": "/q.php?q={queryPlus}&cat=0"
+      },
+      "fields": {
+        "name": "name",
+        "hash": "info_hash",
+        "size": "size",
+        "seeders": "seeders"
+      }
+    },
+    {
+      "id": "oxbox.rapidmoviez",
+      "strategy": "release-pages",
+      "endpoint": "https://www.rapidmoviez.com",
+      "routes": {
+        "search": "/search/{queryPlus}"
+      },
+      "selector": {
+        "tag": "li"
+      },
+      "packs": false,
+      "textLinksClass": "links"
+    },
+    {
+      "id": "oxbox.rlsbb",
+      "strategy": "release-slug",
+      "endpoint": "https://rlsbb.cc",
+      "routes": {
+        "search": "/{releaseSlug}/"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.scenerls",
+      "strategy": "release-pages",
+      "endpoint": "https://scenerls.com",
+      "routes": {
+        "search": "/?s={queryPlus}&submit=Find"
+      },
+      "selector": {
+        "tag": "h2"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.scenerls_v2",
+      "strategy": "release-pages",
+      "endpoint": "http://scene-rls.net",
+      "routes": {
+        "search": "/?s={queryPlus}&submit=Find"
+      },
+      "selector": {
+        "tag": "h2"
+      },
+      "packs": false
+    },
+    {
+      "id": "oxbox.tordl",
+      "strategy": "provider-index",
+      "endpoint": "https://www.torrentdownload.info",
+      "routes": {
+        "search": "/search?q={queryPlus}"
+      },
+      "detail": "hash"
+    },
+    {
+      "id": "oxbox.release-feed",
+      "strategy": "rss",
+      "endpoint": "https://www.torrentdownloads.me",
+      "routes": {
+        "search": "/rss.xml?new=1&type=search&cid={category}&search={query}"
+      },
+      "categories": {
+        "movie": 4,
+        "episode": 8
+      },
+      "fields": {
+        "name": "title",
+        "hash": "info_hash",
+        "url": "link",
+        "seeders": "torrent:seeds",
+        "size": "size"
+      }
+    },
+    {
+      "id": "oxbox.galaxy-index",
+      "strategy": "provider-index",
+      "endpoint": "https://tgx.rs",
+      "routes": {
+        "search": "/torrents.php?search={queryPlus}"
+      }
+    },
+    {
+      "id": "oxbox.stream-index",
+      "strategy": "provider-stream",
+      "endpoint": "https://torrentio.strem.fun",
+      "routes": {
+        "search": "/stream/{streamType}/{mediaId}.json"
+      },
+      "requiresImdb": true,
+      "array": "streams",
+      "fields": {
+        "hash": "infoHash",
+        "title": "title",
+        "description": "description",
+        "name": "name",
+        "filename": "behaviorHints.filename",
+        "size": "behaviorHints.videoSize"
+      }
+    },
+    {
+      "id": "oxbox.quest-index",
+      "strategy": "provider-index",
+      "endpoint": "https://torrentquest.com",
+      "routes": {
+        "search": "/{initial}/{slug}"
+      }
+    },
+    {
+      "id": "oxbox.watchepisodes",
+      "strategy": "episode-links",
+      "endpoint": "https://www.watchepisodes4.com",
+      "routes": {
+        "search": "/{slug}"
+      },
+      "kinds": [
+        "episode"
+      ],
+      "packs": false,
+      "selector": {
+        "tag": "a",
+        "className": "watch-button"
+      },
+      "fields": {
+        "url": "data-actuallink"
+      }
+    },
+    {
+      "id": "oxbox.webstreamer",
+      "strategy": "http-stream",
+      "endpoint": "https://webstreamr.hayd.uk",
+      "routes": {
+        "search": "/stream/{streamType}/{mediaId}.json"
+      },
+      "requiresImdb": true,
+      "packs": false,
+      "array": "streams",
+      "fields": {
+        "name": "name",
+        "title": "title",
+        "description": "description",
+        "url": "url",
+        "size": "behaviorHints.videoSize"
+      },
+      "rewrites": {
+        "pixeldrain.dev/u/": "pixeldrain.dev/api/file/"
+      },
+      "blockedHosts": [
+        "video-downloads.googleusercontent.com"
+      ]
+    },
+    {
+      "id": "oxbox.x1337",
+      "strategy": "provider-index",
+      "endpoint": "https://1337x.to",
+      "routes": {
+        "search": "/sort-category-search/{queryPlus}/{x1337Category}/1/"
+      },
+      "detail": "listing"
+    },
+    {
+      "id": "oxbox.yify",
+      "strategy": "provider-index",
+      "endpoint": "https://yts.mx",
+      "routes": {
+        "search": "/browse-movies/{query}"
+      },
+      "detail": "movies",
+      "kinds": [
+        "movie"
+      ]
+    },
+    {
+      "id": "oxbox.ybt-index",
+      "strategy": "provider-index",
+      "endpoint": "https://yourbittorrent.com",
+      "routes": {
+        "search": "/?q={queryHyphen}"
+      },
+      "detail": "listing"
+    }
+  ]
+}
